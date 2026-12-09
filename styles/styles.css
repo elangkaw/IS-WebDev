@@ -1,0 +1,91 @@
+
+/* General website styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: #f4f6f9;
+    color: #333333;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* Navigation */
+nav {
+    background-color: #17365d;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #17365d;
+}
+
+h1 {
+    border-bottom: 2px solid #17365d;
+    padding-bottom: 10px;
+}
+
+/* Paragraphs and lists */
+p, li {
+    font-size: 16px;
+}
+
+ol, ul {
+    padding-left: 30px;
+}
+
+/* Images */
+img {
+    width: 100px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 10px;
+}
+
+/* Content sections */
+section, .content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Links */
+a {
+    color: #245b91;
+}
+
+nav a {
+    color: white;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}

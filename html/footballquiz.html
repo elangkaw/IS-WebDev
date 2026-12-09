@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Quiz</title>
+
+    <style>
+        body {
+            background-color: #e8f0e8;
+            font-family: Arial, sans-serif;
+            padding: 25px;
+            color: #222;
+        }
+
+        h1 {
+            color: #174a2b;
+        }
+
+        .question {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #174a2b;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Football Quiz</h1>
+
+    <p>Test your knowledge of football!</p>
+
+    <div class="question">
+        <h3>1. How many points is a touchdown worth?</h3>
+        <input type="radio" name="q1" value="3"> 3 points<br>
+        <input type="radio" name="q1" value="6"> 6 points<br>
+        <input type="radio" name="q1" value="7"> 7 points<br>
+    </div>
+
+    <div class="question">
+        <h3>2. How many points is a field goal worth?</h3>
+        <input type="radio" name="q2" value="2"> 2 points<br>
+        <input type="radio" name="q2" value="3"> 3 points<br>
+        <input type="radio" name="q2" value="6"> 6 points<br>
+    </div>
+
+    <div class="question">
+        <h3>3. Which group handles kickoffs?</h3>
+        <input type="radio" name="q3" value="offense"> Offense<br>
+        <input type="radio" name="q3" value="defense"> Defense<br>
+        <input type="radio" name="q3" value="special"> Special Teams<br>
+    </div>
+
+    <button onclick="checkAnswers()">Submit Answers</button>
+
+    <p id="result"></p>
+
+    <p><a href="football.html">Back to Football Page</a></p>
+
+    <script>
+        function checkAnswers() {
+            var score = 0;
+
+            if (document.querySelector('input[name="q1"]:checked')?.value === "6") {
+                score++;
+            }
+
+            if (document.querySelector('input[name="q2"]:checked')?.value === "3") {
+                score++;
+            }
+
+            if (document.querySelector('input[name="q3"]:checked')?.value === "special") {
+                score++;
+            }
+
+            document.getElementById("result").innerHTML =
+                "You got " + score + " out of 3 questions correct!";
+        }
+    </script>
+
+</body>
+</html>

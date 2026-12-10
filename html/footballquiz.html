@@ -66,33 +66,78 @@
         <input type="radio" name="q3" value="defense"> Defense<br>
         <input type="radio" name="q3" value="special"> Special Teams<br>
     </div>
+    <div class="question">
+        <h3>4. How many players from each team are on the field during a normal play?</h3>
+        <input type="radio" name="q4" value="11"> 11<br>
+        <input type="radio" name="q4" value="10"> 10<br>
+        <input type="radio" name="q4" value="12"> 12<br>
+    </div>
+
+    <div class="question">
+        <h3>5. What is it called when a defender catches a pass meant for the offense?</h3>
+        <input type="radio" name="q5" value="touchdown"> Touchdown<br>
+        <input type="radio" name="q5" value="interception"> Interception<br>
+        <input type="radio" name="q5" value="sack"> Sack<br>
+    </div>
 
     <button onclick="checkAnswers()">Submit Answers</button>
 
     <p id="result"></p>
 
+    <button onclick="resetQuiz()">Try Again</button>
+
     <p><a href="football.html">Back to Football Page</a></p>
 
-    <script>
-        function checkAnswers() {
-            var score = 0;
+<script>
+    function checkAnswers() {
+        var score = 0;
 
-            if (document.querySelector('input[name="q1"]:checked')?.value === "6") {
-                score++;
+        var answers = ["6", "3", "special", "11", "interception"];
+
+        for (var i = 1; i <= 5; i++) {
+            var selected = document.querySelector(
+                'input[name="q' + i + '"]:checked'
+            );
+
+            var question = document.querySelectorAll(".question")[i - 1];
+
+            var oldFeedback = question.querySelector(".feedback");
+
+            if (oldFeedback) {
+                oldFeedback.remove();
             }
 
-            if (document.querySelector('input[name="q2"]:checked')?.value === "3") {
+            var feedback = document.createElement("p");
+            feedback.className = "feedback";
+
+            if (selected && selected.value === answers[i - 1]) {
                 score++;
+                feedback.innerHTML = "Correct! Great job!";
+                feedback.style.color = "green";
+            } else {
+                feedback.innerHTML = "Incorrect. Try again next time!";
+                feedback.style.color = "red";
             }
 
-            if (document.querySelector('input[name="q3"]:checked')?.value === "special") {
-                score++;
-            }
-
-            document.getElementById("result").innerHTML =
-                "You got " + score + " out of 3 questions correct!";
+            question.appendChild(feedback);
         }
-    </script>
+
+        document.getElementById("result").innerHTML =
+            "You got " + score + " out of 5 questions correct!";
+    }
+
+    function resetQuiz() {
+    document.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".feedback").forEach(function(feedback) {
+        feedback.remove();
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+</script>
 
 </body>
 </html>

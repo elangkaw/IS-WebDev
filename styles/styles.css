@@ -119,14 +119,14 @@ nav a {
 }
 
 .home-photo {
-    width: 50%;
-    height: 500px;
+    width: 55%;
+    height: 650px;
     background-image: url("../images/Ethan%20BYU.png");
-    background-size: contain;
+    background-size: 100% auto;
     background-position: top left;
     background-repeat: no-repeat;
     flex-shrink: 0;
-    min-width: 300px;
+    min-width: 400px;
 }
 
 .home-intro {

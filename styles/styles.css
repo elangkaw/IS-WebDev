@@ -110,3 +110,26 @@ nav a {
     display: block;
     margin: 20px 0;
 }
+.home-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 20px 10px;
+}
+
+.home-photo {
+    width: 50%;
+    flex-shrink: 0;
+}
+
+.home-photo img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    margin: 0;
+}
+
+.home-intro {
+    flex: 1;
+}

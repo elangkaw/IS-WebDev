@@ -126,8 +126,10 @@ nav a {
     background-position: top left;
     background-repeat: no-repeat;
     flex-shrink: 0;
+    min-width: 300px;
 }
 
 .home-intro {
     flex: 1;
+    min-width: 0;
 }

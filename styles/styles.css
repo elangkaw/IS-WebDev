@@ -140,3 +140,6 @@ nav a {
     display: block;
     margin: 0;
 }
+.home-photo {
+    background-color: red;
+}

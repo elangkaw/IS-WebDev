@@ -110,36 +110,3 @@ nav a {
     display: block;
     margin: 20px 0;
 }
-
-.home-content {
-    display: flex;
-    align-items: flex-start;
-    gap: 30px;
-    padding: 20px 10px;
-}
-
-.home-photo {
-    width: 55%;
-    height: 650px;
-    background-image: url("../images/Ethan%20BYU.png");
-    background-size: 100% auto;
-    background-position: top left;
-    background-repeat: no-repeat;
-    flex-shrink: 0;
-    min-width: 400px;
-}
-
-.home-intro {
-    flex: 1;
-    min-width: 0;
-}
-.home-photo img {
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    display: block;
-    margin: 0;
-}
-.home-photo {
-    background-color: red;
-}
